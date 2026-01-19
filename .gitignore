@@ -1,0 +1,18 @@
+# Local .terraform folder
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.backup
+
+# Sensitive variables
+*.tfvars
+*.tfvars.json
+
+# Credentials files
+.aws/
+
+.terraform.lock.hcl
+.terraform/
+*.tfstate*
+.terraform.lock.hcl
