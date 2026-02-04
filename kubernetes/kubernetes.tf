@@ -22,7 +22,7 @@ resource "aws_instance" "test1" {
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
-    aws_security_group.test1_ssh.id
+    aws_security_group.sec_test1.id
   ]
 
   root_block_device {
@@ -43,7 +43,7 @@ resource "aws_instance" "node01" {
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
-    aws_security_group.test1_ssh.id
+    aws_security_group.sec_test1.id
   ]
 
   root_block_device {
@@ -64,7 +64,7 @@ resource "aws_instance" "node02" {
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
-    aws_security_group.test1_ssh.id
+    aws_security_group.sec_test1.id
   ]
 
   root_block_device {
@@ -85,7 +85,7 @@ resource "aws_instance" "node03" {
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
-    aws_security_group.test1_ssh.id
+    aws_security_group.sec_test1.id
   ]
 
   root_block_device {
