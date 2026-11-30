@@ -7,19 +7,18 @@ resource "aws_security_group" "sec_test1" {
   description = "Allow SSH for test1"
   vpc_id      = data.aws_vpc.default.id
 
-   ingress {
+  ingress {
     from_port   = 6443
     to_port     = 6443
     protocol    = "tcp"
-    cidr_blocks = ["172.31.0.0/16"]  # your subnet
+    cidr_blocks = ["172.31.0.0/16"] # your subnet
   }
 
   ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32"]
-]
+    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32", "136.226.2.165/32"]
   }
 
   ingress {
@@ -29,7 +28,7 @@ resource "aws_security_group" "sec_test1" {
     cidr_blocks = ["172.31.0.0/16"]
   }
 
-  ingress {                            # grafana
+  ingress { # grafana
     from_port   = 3000
     to_port     = 3000
     protocol    = "tcp"
@@ -41,7 +40,16 @@ resource "aws_security_group" "sec_test1" {
     to_port     = 30259
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+
   }
+
+  ingress {
+    from_port   = 30500
+    to_port     = 30500
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   #test ping
   ingress {
     from_port   = -1
