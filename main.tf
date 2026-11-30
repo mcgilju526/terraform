@@ -7,7 +7,6 @@ provider "aws" {
   profile = "default"
 }
 
-resource "aws_s3_bucket" "example" {
-  bucket = "my-terraform-test-bucket-123456"
-  acl    = "private"
+resource "aws_s3_bucket" "terraform_local" {
+  bucket = "justin-terraform-lab-20261123"
 }
