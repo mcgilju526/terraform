@@ -18,7 +18,7 @@ resource "aws_security_group" "sec_test1" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32", "136.226.0.0/18"]
+    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32", "136.226.0.0/16"]
   }
 
   ingress {
@@ -70,9 +70,9 @@ resource "aws_security_group" "sec_test1" {
   }
 }
 
-resource "aws_key_pair" "test1_key" {
-  key_name   = "test1-key"
-  public_key = file("~/Downloads/test_2_keypair.pem.pub")
-}
+#resource "aws_key_pair" "justin_k8s" {
+#  key_name   = "test1-key"
+#  public_key = file("/home/justin/.ssh/justin_k8s.pub")
+#}
 
 

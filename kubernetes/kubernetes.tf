@@ -11,9 +11,9 @@ data "aws_ami" "amazon_linux" {
   }
 }
 
-resource "aws_key_pair" "cluster_key" {
+resource "aws_key_pair" "justin_k8s" {
   key_name   = "cluster-key"
-  public_key = file("/Users/justin/.ssh/test1-key.pub")
+  public_key = file("/home/justin/.ssh/justin_k8s.pub")
 }
 
 resource "aws_instance" "test1" {
@@ -30,7 +30,7 @@ resource "aws_instance" "test1" {
     volume_type = "gp3"
   }
   
-  key_name = aws_key_pair.test1_key.key_name
+  key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
     Name = "test1"
@@ -51,7 +51,7 @@ resource "aws_instance" "node01" {
     volume_type = "gp3"
   }
 
-  key_name = aws_key_pair.cluster_key.key_name
+  key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
     Name = "node01"
@@ -72,7 +72,7 @@ resource "aws_instance" "node02" {
     volume_type = "gp3"
   }
 
-  key_name = aws_key_pair.cluster_key.key_name
+  key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
     Name = "node02"
@@ -93,7 +93,7 @@ resource "aws_instance" "node03" {
     volume_type = "gp3"
   }
 
-  key_name = aws_key_pair.cluster_key.key_name
+  key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
     Name = "node03"

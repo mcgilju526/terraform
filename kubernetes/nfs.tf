@@ -12,7 +12,7 @@ resource "aws_instance" "nfs_server" {
     volume_type = "gp3"
   }
 
-  key_name = aws_key_pair.cluster_key.key_name
+  key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
     Name = "nfs_server"
