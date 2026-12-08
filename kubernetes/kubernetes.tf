@@ -2,22 +2,15 @@ provider "aws" {
   region = "us-east-1"
 }
 
-data "aws_ami" "amazon_linux" {
-  owners      = ["amazon"]
 
-  filter {
-    name   = "image-id"
-    values = ["ami-02ffee2b2e4bc6891"]
-  }
-}
 
 resource "aws_key_pair" "justin_k8s" {
-  key_name   = "cluster-key"
-  public_key = file("/home/justin/.ssh/justin_k8s.pub")
+  key_name   = "justin-k8s"
+  public_key = trimspace(file(pathexpand("~/.ssh/justin_k8s.pub")))
 }
 
 resource "aws_instance" "test1" {
-  ami                         = data.aws_ami.amazon_linux.id
+  ami                         = "ami-02ffee2b2e4bc6891"
   instance_type               = "t3.small"
   associate_public_ip_address = true
 
@@ -26,10 +19,10 @@ resource "aws_instance" "test1" {
   ]
 
   root_block_device {
-    volume_size = 20  # Set this to 20GB
+    volume_size = 20 # Set this to 20GB
     volume_type = "gp3"
   }
-  
+
   key_name = aws_key_pair.justin_k8s.key_name
 
   tags = {
@@ -38,8 +31,8 @@ resource "aws_instance" "test1" {
 }
 
 resource "aws_instance" "node01" {
-  ami			     = data.aws_ami.amazon_linux.id
-  instance_type              = "t3.small"
+  ami                         = "ami-02ffee2b2e4bc6891"
+  instance_type               = "t3.small"
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
@@ -59,8 +52,8 @@ resource "aws_instance" "node01" {
 }
 
 resource "aws_instance" "node02" {
-  ami                        = data.aws_ami.amazon_linux.id
-  instance_type              = "t3.small"
+  ami                         = "ami-02ffee2b2e4bc6891"
+  instance_type               = "t3.small"
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
@@ -80,8 +73,8 @@ resource "aws_instance" "node02" {
 }
 
 resource "aws_instance" "node03" {
-  ami                        = data.aws_ami.amazon_linux.id
-  instance_type              = "t3.small"
+  ami                         = "ami-02ffee2b2e4bc6891"
+  instance_type               = "t3.small"
   associate_public_ip_address = true
 
   vpc_security_group_ids = [

@@ -1,6 +1,6 @@
 resource "aws_instance" "nfs_server" {
-  ami                        = data.aws_ami.amazon_linux.id
-  instance_type              = "t3.small"
+  ami                         = "ami-02ffee2b2e4bc6891"
+  instance_type               = "t3.small"
   associate_public_ip_address = true
 
   vpc_security_group_ids = [
@@ -24,21 +24,21 @@ resource "aws_security_group" "nfs_sg" {
   description = "Allow NFS file sharing"
   vpc_id      = data.aws_vpc.default.id
 
-   ingress {
+  ingress {
     from_port   = 2049
     to_port     = 2049
     protocol    = "tcp"
-    cidr_blocks = ["73.237.6.242/32"]  # your subnet
+    cidr_blocks = ["73.237.6.242/32"] # your subnet
   }
 
-   ingress {
+  ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["73.237.6.242/32"]  # your subnet
+    cidr_blocks = ["73.237.6.242/32"] # your subnet
   }
 
-   egress {
+  egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
