@@ -18,7 +18,7 @@ resource "aws_security_group" "sec_test1" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32", "136.226.0.0/16"]
+    cidr_blocks = ["73.237.6.242/32", "172.31.0.0/16", "158.74.38.134/32", "104.129.205.177/32", "136.226.0.0/16", "170.85.0.0/16"]
   }
 
   ingress {
@@ -48,6 +48,15 @@ resource "aws_security_group" "sec_test1" {
     to_port     = 30500
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+  }
+
+# Chatterbox Kubernetes NodePort
+
+  ingress {
+    from_port   = 31905
+    to_port     = 31905
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0", "136.226.82.250/32"]
   }
 
   #test ping

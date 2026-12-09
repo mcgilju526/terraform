@@ -7,6 +7,10 @@ provider "aws" {
 resource "aws_key_pair" "justin_k8s" {
   key_name   = "justin-k8s"
   public_key = trimspace(file(pathexpand("~/.ssh/justin_k8s.pub")))
+
+  lifecycle {
+    ignore_changes = [public_key]
+  }
 }
 
 resource "aws_instance" "test1" {
